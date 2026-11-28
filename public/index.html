@@ -770,8 +770,6 @@ function buildCard(m, inModal = false) {
   card.innerHTML = "";
   if (inModal) {
     const x = document.createElement("button"); x.className = "modal-close"; x.textContent = "×"; x.onclick = closeModal; card.appendChild(x);
-  } else {
-    const no = document.createElement("span"); no.className = "no"; no.textContent = "No." + m.id; card.appendChild(no);
   }
   const body = document.createElement("div"); body.className = "body"; body.innerHTML = sanitize(m.content);
   const meta = document.createElement("div"); meta.className = "meta";
@@ -815,7 +813,7 @@ $("#more-btn").addEventListener("click", () => loadList(false));
 
 async function deleteMessage(id) {
   const m = cache.get(id);
-  if (!confirm(`No.${id} (${m ? m.nickname : ""}) 메시지를 삭제할까요?\n삭제하면 되돌릴 수 없어요.`)) return;
+  if (!confirm(`${m ? m.nickname + " 님의 " : ""}메시지를 삭제할까요?\n삭제하면 되돌릴 수 없어요.`)) return;
   try {
     await api("/api/messages?id=" + id, { method: "DELETE" });
     closeModal(); toast("삭제했어요"); loadList(true);
