@@ -1,8 +1,9 @@
-// 비밀번호 확인용. 실제 검사는 _middleware.js 에서 하고,
-// 여기까지 왔다면 통과한 것이므로 OK와 메시지 개수만 돌려줍니다.
-export async function onRequestPost({ env }) {
+// POST /api/auth  (헤더 X-Site-Password) → 비밀번호 확인 + 역할(admin/streamer)
+import { json, requireRole } from "../../lib/auth.js";
+
+export async function onRequestPost({ request, env }) {
+  const auth = await requireRole(request, env);
+  if (auth instanceof Response) return auth;
   const row = await env.DB.prepare("SELECT COUNT(*) AS total FROM messages").first();
-  return new Response(JSON.stringify({ ok: true, total: row?.total ?? 0 }), {
-    headers: { "content-type": "application/json; charset=utf-8" },
-  });
+  return json({ ok: true, role: auth.role, total: row?.total ?? 0 });
 }

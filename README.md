@@ -1,13 +1,22 @@
 # D+1000 방송 1000일 축하 메시지 페이지
 
-시청자들이 비밀번호로 입장해서 축하 메시지를 남기고, 모두의 메시지를 모아 보는 페이지입니다.
+시청자는 누구나 바로 축하 메시지를 남기고, 모인 메시지는 관리자·스트리머만 비밀번호로 열어 보는 페이지입니다.
+
+| | 메시지 남기기 | 메시지 읽기 | 메시지 삭제 |
+|---|---|---|---|
+| 시청자 | ✅ (비밀번호 없음) | ❌ | ❌ |
+| 스트리머 (`STREAMER_PASSWORD`) | ✅ | ✅ | ❌ |
+| 관리자 (`ADMIN_PASSWORD`) | ✅ | ✅ | ✅ |
+
+도배 방지: 같은 사람(IP)은 10분에 3개까지만 보낼 수 있고, 봇이 채우는 숨은 입력칸이 있습니다.
 Cloudflare Pages + Pages Functions + D1 으로 동작합니다.
 
 ```
-public/index.html            화면 (비밀번호 → 메뉴 → 작성 / 읽기)
-functions/api/_middleware.js 모든 /api 요청의 비밀번호 검사
-functions/api/auth.js        비밀번호 확인 + 메시지 개수
-functions/api/messages.js    메시지 목록(GET) / 저장(POST)
+public/index.html            화면 (첫 화면 → 작성 / 비밀번호 → 읽기)
+lib/auth.js                  비밀번호 검사 (관리자/스트리머)
+functions/api/auth.js        비밀번호 확인 + 역할
+functions/api/stats.js       모인 메시지 개수 (공개)
+functions/api/messages.js    저장(POST, 공개) / 목록(GET) / 삭제(DELETE, 관리자)
 schema.sql                   D1 테이블
 wrangler.toml                Pages + D1 설정
 ```
@@ -43,12 +52,14 @@ npx wrangler d1 execute d1000-messages --remote --file=./schema.sql
 2. Cloudflare 대시보드 → Workers & Pages → Create → Pages → **Connect to Git** → 저장소 선택
 3. 빌드 설정: Framework **None**, Build command **비움**, Output directory **`public`**
 4. 배포 후 프로젝트 **Settings**
-   - **Bindings** → D1 database 추가: 변수 이름 `DB`, 데이터베이스 `d1000-messages`
-   - **Variables and Secrets** → `SITE_PASSWORD` 를 **Secret(암호화)** 으로 추가 (입장 비밀번호)
+   - **Variables and Secrets** → 아래 두 개를 **Secret** 으로 추가
+     - `ADMIN_PASSWORD` : 관리자 비밀번호 (읽기 + 삭제)
+     - `STREAMER_PASSWORD` : 스트리머 비밀번호 (읽기)
+   - D1 연결(`DB`)은 `wrangler.toml` 에 들어 있어서 따로 추가하지 않아도 됩니다.
 5. **Deployments** 에서 다시 배포(Retry deployment) 하면 설정이 적용됩니다.
 
 > 비밀번호는 코드가 아니라 Cloudflare 환경변수에만 있으므로 저장소가 공개여도 노출되지 않습니다.
-> 비밀번호를 바꾸려면 `SITE_PASSWORD` 값만 바꾸고 다시 배포하면 됩니다.
+> 비밀번호를 바꾸려면 값만 바꾸고 다시 배포하면 됩니다. 둘 중 하나만 설정해도 동작합니다.
 
 ## 로컬에서 테스트
 
@@ -62,7 +73,7 @@ http://localhost:8788 접속.
 
 ## 메시지 관리 (삭제 등)
 
-관리 화면은 없으니 필요하면 명령어로 처리하세요.
+관리자 비밀번호로 읽기 화면에 들어가면 카드마다 **삭제** 버튼이 보입니다. 그 밖의 작업은 명령어로 처리하세요.
 
 ```bash
 # 최근 메시지 보기

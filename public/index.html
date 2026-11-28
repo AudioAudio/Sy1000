@@ -98,6 +98,7 @@
     padding: 30px 20px; text-align: center; color: #fff; border: 1px solid rgba(255,255,255,.14);
     background: rgba(255,255,255,.06); border-radius: 22px; transition: transform .2s, background .2s, border-color .2s;
   }
+  .menu-card.primary { background: linear-gradient(180deg, rgba(243,201,105,.22), rgba(243,201,105,.08)); border-color: rgba(243,201,105,.5); }
   .menu-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.1); border-color: var(--gold); }
   .menu-card .icon { font-size: 40px; display: block; margin-bottom: 10px; }
   .menu-card strong { display: block; font-size: 19px; margin-bottom: 6px; }
@@ -181,6 +182,10 @@
   .card .meta time { color: #7a6f80; }
   .card .no { position: absolute; top: 12px; right: 14px; font-family: "Playfair Display", serif; font-style: italic; font-size: 13px; color: rgba(0,0,0,.25); }
 
+  .del-btn { border: 0; background: rgba(0,0,0,.06); color: #b0304d; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-left: 8px; }
+  .del-btn:hover { background: #b0304d; color: #fff; }
+  .role-badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(243,201,105,.15); color: var(--gold); border: 1px solid rgba(243,201,105,.4); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .cream { background: var(--c-cream); } .pink { background: var(--c-pink); } .sky { background: var(--c-sky); }
   .mint { background: var(--c-mint); } .lavender { background: var(--c-lavender); } .gold { background: var(--c-gold); }
 
@@ -208,44 +213,60 @@
 <div id="stars"></div>
 <canvas id="confetti"></canvas>
 
-<!-- 1) 비밀번호 화면 -->
-<section class="screen active" id="screen-gate">
+<!-- 1) 첫 화면 -->
+<section class="screen active" id="screen-home">
   <div class="center">
     <div class="eyebrow" data-fill="eyebrow"></div>
     <h1 class="big-number"><small>D+</small>1000</h1>
     <p class="title" data-fill="title"></p>
     <p class="subtitle" data-fill="dateline"></p>
 
+    <div class="menu-grid">
+      <button class="menu-card primary" data-go="write">
+        <span class="icon">💌</span>
+        <strong>축하 메시지 남기기</strong>
+        <span class="desc">1000일을 축하하는 마음을 적어주세요</span>
+      </button>
+      <button class="menu-card" data-go="read">
+        <span class="icon">🔒</span>
+        <strong>메시지 읽어보기</strong>
+        <span class="desc">관리자·스트리머 전용</span>
+      </button>
+    </div>
+    <p class="count-pill">지금까지 <b id="home-count">0</b>개의 축하 메시지가 모였어요</p>
+  </div>
+</section>
+
+<!-- 2) 읽기 비밀번호 화면 -->
+<section class="screen" id="screen-gate">
+  <div class="topbar">
+    <span class="brand">D+1000</span>
+    <button class="btn-ghost" data-go="home">← 처음으로</button>
+  </div>
+  <div class="center" style="min-height:calc(100vh - 70px)">
+    <div class="eyebrow">Private</div>
+    <p class="title" style="margin-top:0">모인 메시지는 비밀번호로 열려요</p>
+    <p class="subtitle">관리자 또는 스트리머 비밀번호를 입력해 주세요.</p>
     <form class="gate-form glass" id="gate-form" autocomplete="off">
-      <label for="pw">입장 비밀번호</label>
+      <label for="pw">비밀번호</label>
       <input class="input" id="pw" type="password" placeholder="비밀번호를 입력하세요" required />
-      <button class="btn-gold" type="submit" id="gate-btn">입장하기</button>
+      <button class="btn-gold" type="submit" id="gate-btn">메시지 열어보기</button>
       <p class="error" id="gate-error"></p>
     </form>
   </div>
 </section>
 
-<!-- 2) 메뉴 화면 -->
-<section class="screen" id="screen-menu">
+<!-- 2-1) 작성 완료 화면 -->
+<section class="screen" id="screen-thanks">
   <div class="center">
-    <div class="eyebrow" data-fill="eyebrow"></div>
-    <h1 class="big-number"><small>D+</small>1000</h1>
-    <p class="title" data-fill="title"></p>
-    <p class="subtitle" data-fill="message"></p>
-
-    <div class="menu-grid">
-      <button class="menu-card" data-go="write">
-        <span class="icon">💌</span>
-        <strong>메시지 남기기</strong>
-        <span class="desc">1000일을 축하하는 마음을 적어주세요</span>
-      </button>
-      <button class="menu-card" data-go="read">
-        <span class="icon">📖</span>
-        <strong>메시지 읽어보기</strong>
-        <span class="desc">모두가 남긴 축하 메시지 보기</span>
-      </button>
+    <div class="eyebrow">Thank you</div>
+    <h1 class="big-number" style="font-size:clamp(72px,16vw,140px)">💌</h1>
+    <p class="title">축하 메시지가 전달됐어요!</p>
+    <p class="subtitle" data-fill="thanks"></p>
+    <div style="display:flex;gap:10px;margin-top:30px;flex-wrap:wrap;justify-content:center">
+      <button class="btn-gold" data-go="write">한 통 더 쓰기</button>
+      <button class="btn-ghost" style="padding:14px 18px" data-go="home">처음으로</button>
     </div>
-    <p class="count-pill">지금까지 <b id="menu-count">0</b>개의 축하 메시지가 모였어요</p>
   </div>
 </section>
 
@@ -253,7 +274,7 @@
 <section class="screen" id="screen-write">
   <div class="topbar">
     <span class="brand">D+1000</span>
-    <button class="btn-ghost" data-go="menu">← 처음으로</button>
+    <button class="btn-ghost" data-go="home">← 처음으로</button>
   </div>
   <div class="write-wrap">
     <h2 class="section-title">축하 메시지 남기기</h2>
@@ -263,6 +284,7 @@
       <div class="row">
         <label for="nick">보내는 사람</label>
         <input class="nick-input" id="nick" maxlength="20" placeholder="닉네임 (20자 이내)" />
+        <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
       </div>
 
       <div class="toolbar" id="toolbar">
@@ -329,7 +351,7 @@
     <span class="brand">D+1000</span>
     <div style="display:flex;gap:8px">
       <button class="btn-ghost" data-go="write">💌 남기기</button>
-      <button class="btn-ghost" data-go="menu">← 처음으로</button>
+      <button class="btn-ghost" data-go="home">← 처음으로</button>
     </div>
   </div>
   <div class="read-wrap">
@@ -337,6 +359,10 @@
       <div>
         <h2 class="section-title">모두의 축하 메시지</h2>
         <p class="section-sub" style="margin:0">총 <b id="read-count" style="color:var(--gold)">0</b>개의 마음이 모였어요</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="role-badge" id="role-badge"></span>
+        <button class="btn-ghost" id="logout-btn">잠그기</button>
       </div>
     </div>
     <div class="masonry" id="list"></div>
@@ -371,6 +397,7 @@ const MAX_TEXT = 1000;
     title: `${CONFIG.streamerName}님의 방송 1000일을 축하합니다`,
     dateline: `${fmt(start)} 첫 방송 — ${fmt(d1000)} 1000일`,
     message: CONFIG.message,
+    thanks: `${CONFIG.streamerName}님께 소중히 전해 드릴게요. 함께 축하해 주셔서 고마워요!`,
     writeSub: `${CONFIG.streamerName}님에게 전할 이야기를 편지처럼 적어주세요.`,
     footer: `Made with 💛 for ${CONFIG.streamerName}'s 1000th day`,
   };
@@ -446,12 +473,16 @@ async function api(path, options = {}) {
 }
 
 // ---------- 화면 전환 ----------
+let role = null; // "admin" | "streamer"
+
 function go(name) {
+  if (name === "read" && !password) name = "gate";
   $$(".screen").forEach((s) => s.classList.remove("active"));
   $("#screen-" + name).classList.add("active");
   scrollTo(0, 0);
   if (name === "read") loadList(true);
-  if (name === "menu") refreshCount();
+  if (name === "home") refreshCount();
+  if (name === "gate") setTimeout(() => $("#pw").focus(), 50);
   if (name === "write") setTimeout(() => $("#nick").focus(), 50);
 }
 document.addEventListener("click", (e) => {
@@ -460,10 +491,20 @@ document.addEventListener("click", (e) => {
 });
 
 async function refreshCount() {
-  try { const d = await api("/api/auth", { method: "POST" }); $("#menu-count").textContent = d.total; } catch {}
+  try {
+    const r = await fetch("/api/stats");
+    const d = await r.json();
+    $("#home-count").textContent = d.total ?? 0;
+  } catch {}
+}
+refreshCount();
+
+function setRole(r) {
+  role = r;
+  $("#role-badge").textContent = r === "admin" ? "관리자" : "스트리머";
 }
 
-// ---------- 비밀번호 ----------
+// ---------- 읽기 비밀번호 ----------
 $("#gate-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("#gate-btn"), err = $("#gate-error");
@@ -472,17 +513,23 @@ $("#gate-form").addEventListener("submit", async (e) => {
   try {
     const d = await api("/api/auth", { method: "POST" });
     sessionStorage.setItem("d1000-pw", password);
-    $("#menu-count").textContent = d.total;
+    setRole(d.role);
     $("#pw").value = "";
-    go("menu"); confetti();
+    go("read"); confetti();
   } catch (ex) {
     err.textContent = ex.message;
     $("#gate-form").classList.remove("shake"); void $("#gate-form").offsetWidth; $("#gate-form").classList.add("shake");
   } finally { btn.disabled = false; }
 });
 
-// 새로고침해도 같은 탭에서는 다시 입력하지 않도록
-if (password) api("/api/auth", { method: "POST" }).then((d) => { $("#menu-count").textContent = d.total; go("menu"); }).catch(() => {});
+$("#logout-btn").addEventListener("click", () => {
+  sessionStorage.removeItem("d1000-pw"); password = ""; role = null;
+  $("#list").innerHTML = "";
+  go("home");
+});
+
+// 같은 탭에서 새로고침해도 다시 입력하지 않도록 역할만 복원
+if (password) api("/api/auth", { method: "POST" }).then((d) => setRole(d.role)).catch(() => {});
 
 // ---------- 에디터 ----------
 const editor = $("#editor");
@@ -552,11 +599,10 @@ $("#submit-btn").addEventListener("click", async () => {
   try {
     await api("/api/messages", {
       method: "POST",
-      body: JSON.stringify({ nickname, content: sanitize(editor.innerHTML), color: paper }),
+      body: JSON.stringify({ nickname, content: sanitize(editor.innerHTML), color: paper, website: $("#website").value }),
     });
     editor.innerHTML = ""; $("#nick").value = ""; updateState();
-    confetti(); toast("축하 메시지가 전달됐어요 💛");
-    setTimeout(() => go("read"), 700);
+    go("thanks"); confetti();
   } catch (ex) {
     err.textContent = ex.message;
   } finally { btn.disabled = false; btn.textContent = "💌 메시지 보내기"; }
@@ -628,7 +674,13 @@ function buildCard(m, inModal = false) {
   const meta = document.createElement("div"); meta.className = "meta";
   const who = document.createElement("b"); who.textContent = "From. " + m.nickname;
   const when = document.createElement("time"); when.textContent = formatDate(m.created_at);
-  meta.append(who, when); card.append(body, meta);
+  meta.append(who, when);
+  if (role === "admin") {
+    const del = document.createElement("button"); del.className = "del-btn"; del.textContent = "삭제";
+    del.addEventListener("click", (e) => { e.stopPropagation(); deleteMessage(m.id); });
+    const right = document.createElement("span"); when.replaceWith(right); right.append(when, del);
+  }
+  card.append(body, meta);
   if (!inModal) card.addEventListener("click", () => openModal(m.id));
   return card;
 }
@@ -639,6 +691,7 @@ async function loadList(reset) {
   try {
     const q = cursor ? `?before=${cursor}` : "";
     const d = await api("/api/messages" + q);
+    if (d.role) setRole(d.role);
     if (reset) list.innerHTML = "";
     $("#read-count").textContent = d.total;
     if (reset && d.messages.length === 0) {
@@ -656,6 +709,15 @@ async function loadList(reset) {
   } finally { loading = false; }
 }
 $("#more-btn").addEventListener("click", () => loadList(false));
+
+async function deleteMessage(id) {
+  const m = cache.get(id);
+  if (!confirm(`No.${id} (${m ? m.nickname : ""}) 메시지를 삭제할까요?\n삭제하면 되돌릴 수 없어요.`)) return;
+  try {
+    await api("/api/messages?id=" + id, { method: "DELETE" });
+    closeModal(); toast("삭제했어요"); loadList(true);
+  } catch (ex) { toast(ex.message); }
+}
 
 function openModal(id) { const m = cache.get(id); if (!m) return; buildCard(m, true); $("#modal").classList.add("open"); }
 function closeModal() { $("#modal").classList.remove("open"); }
