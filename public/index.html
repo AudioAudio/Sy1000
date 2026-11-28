@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>D+1000 · 방송 1000일 축하 메시지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    --night: #12142b;
+    --night-2: #1c1f42;
+    --gold: #f3c969;
+    --gold-2: #ffe7a8;
+    --ink: #2b2433;
+    --muted: #a9a6c9;
+    --radius: 18px;
+    --c-cream: #fff6e4;
+    --c-pink: #ffe1ea;
+    --c-sky: #ddeeff;
+    --c-mint: #dcf5ea;
+    --c-lavender: #ece3ff;
+    --c-gold: #fff0c2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Pretendard", system-ui, sans-serif;
+    color: #f4f1ff;
+    background:
+      radial-gradient(1200px 700px at 80% -10%, #3a2b6b 0%, transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, #5b2b55 0%, transparent 55%),
+      linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  button { font: inherit; cursor: pointer; }
+
+  /* 반짝이 배경 */
+  #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%;
+    background: var(--gold-2); opacity: 0;
+    animation: twinkle var(--d, 4s) ease-in-out infinite; animation-delay: var(--delay, 0s);
+    box-shadow: 0 0 6px var(--gold);
+  }
+  @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.6); } 50% { opacity: .9; transform: scale(1); } }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+  .screen { position: relative; z-index: 1; min-height: 100vh; display: none; }
+  .screen.active { display: block; animation: fadeIn .5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* 공통 히어로 */
+  .center { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; }
+  .eyebrow { letter-spacing: .35em; font-size: 13px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+  .big-number {
+    font-family: "Playfair Display", serif; font-style: italic; font-weight: 900;
+    font-size: clamp(96px, 22vw, 200px); line-height: .9; margin: 0;
+    background: linear-gradient(180deg, var(--gold-2) 10%, var(--gold) 55%, #c98d2e 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 30px rgba(243, 201, 105, .35));
+  }
+  .big-number small { font-size: .35em; vertical-align: top; margin-right: .08em; }
+  .title { font-family: "Gowun Batang", serif; font-size: clamp(20px, 4vw, 28px); margin: 18px 0 6px; font-weight: 700; }
+  .subtitle { color: var(--muted); font-size: 15px; margin: 0; line-height: 1.6; }
+
+  .glass {
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius);
+  }
+
+  /* 비밀번호 */
+  .gate-form { margin-top: 36px; padding: 22px; width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; }
+  .gate-form label { font-size: 14px; color: var(--muted); text-align: left; }
+  .input {
+    width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18);
+    background: rgba(0,0,0,.25); color: #fff; font-size: 16px; outline: none; transition: border-color .2s;
+  }
+  .input:focus { border-color: var(--gold); }
+  .btn-gold {
+    padding: 14px 18px; border: 0; border-radius: 12px; font-weight: 700; font-size: 16px; color: #3a2a06;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold)); box-shadow: 0 6px 20px rgba(243,201,105,.3);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(243,201,105,.4); }
+  .btn-gold:disabled { opacity: .6; transform: none; cursor: wait; }
+  .error { color: #ff9eb0; font-size: 14px; min-height: 20px; margin: 0; }
+  .shake { animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+
+  /* 메뉴 */
+  .menu-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: min(640px, 100%); }
+  .menu-card {
+    padding: 30px 20px; text-align: center; color: #fff; border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.06); border-radius: 22px; transition: transform .2s, background .2s, border-color .2s;
+  }
+  .menu-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.1); border-color: var(--gold); }
+  .menu-card .icon { font-size: 40px; display: block; margin-bottom: 10px; }
+  .menu-card strong { display: block; font-size: 19px; margin-bottom: 6px; }
+  .menu-card span.desc { font-size: 14px; color: var(--muted); }
+  .count-pill { margin-top: 24px; font-size: 14px; color: var(--muted); }
+  .count-pill b { color: var(--gold); }
+  @media (max-width: 520px) { .menu-grid { grid-template-columns: 1fr; } }
+
+  /* 상단바 */
+  .topbar {
+    position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; background: rgba(18, 20, 43, .75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .topbar .brand { font-family: "Playfair Display", serif; font-style: italic; font-weight: 900; color: var(--gold); font-size: 20px; }
+  .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 14px; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* 작성 화면 */
+  .write-wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+  .section-title { font-family: "Gowun Batang", serif; font-size: 26px; margin: 0 0 6px; }
+  .section-sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+
+  .letter { border-radius: 22px; padding: 22px; color: var(--ink); transition: background .3s; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .letter .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .letter label { font-weight: 700; font-size: 14px; }
+  .nick-input {
+    flex: 1; min-width: 160px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(0,0,0,.12);
+    background: rgba(255,255,255,.7); font-size: 15px; color: var(--ink); outline: none;
+  }
+  .nick-input:focus { border-color: #c98d2e; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.65); border: 1px solid rgba(0,0,0,.08); }
+  .tb {
+    min-width: 36px; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid transparent; background: transparent;
+    color: var(--ink); font-size: 15px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .tb:hover { background: rgba(0,0,0,.06); }
+  .tb.on { background: var(--ink); color: #fff; }
+  .tb-sep { width: 1px; background: rgba(0,0,0,.12); margin: 4px 2px; }
+  .tb.swatch { min-width: 22px; width: 22px; height: 22px; margin: 7px 2px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); padding: 0; }
+  .tb.swatch:hover { transform: scale(1.15); }
+  .tb select { border: 0; background: transparent; font: inherit; color: var(--ink); outline: none; cursor: pointer; }
+
+  .editor {
+    margin-top: 12px; min-height: 260px; max-height: 60vh; overflow-y: auto; padding: 18px 20px; border-radius: 14px;
+    background: rgba(255,255,255,.75); border: 1px solid rgba(0,0,0,.08); outline: none;
+    font-family: "Gowun Batang", serif; font-size: 17px; line-height: 1.85; word-break: break-word;
+    background-image: repeating-linear-gradient(transparent 0 calc(1.85em - 1px), rgba(0,0,0,.06) calc(1.85em - 1px) 1.85em);
+    background-attachment: local; background-position: 0 18px;
+  }
+  .editor:empty::before { content: attr(data-placeholder); color: #9a8f9f; pointer-events: none; }
+  .editor:focus { border-color: #c98d2e; }
+
+  .paper-colors { display: flex; gap: 8px; align-items: center; }
+  .paper { width: 26px; height: 26px; border-radius: 8px; border: 2px solid rgba(0,0,0,.1); padding: 0; }
+  .paper.on { border-color: var(--ink); transform: scale(1.1); }
+
+  .write-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 12px; flex-wrap: wrap; }
+  .counter { font-size: 13px; color: #6d6372; }
+  .counter.over { color: #d43d5c; font-weight: 700; }
+  .write-error { color: #d43d5c; font-size: 14px; margin: 10px 0 0; min-height: 20px; }
+
+  /* 읽기 화면 */
+  .read-wrap { max-width: 1200px; margin: 0 auto; padding: 32px 20px 80px; }
+  .read-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+  .masonry { columns: 300px; column-gap: 18px; }
+  .card {
+    break-inside: avoid; margin: 0 0 18px; padding: 20px 20px 16px; border-radius: 18px; color: var(--ink);
+    box-shadow: 0 12px 36px rgba(0,0,0,.3); cursor: pointer; position: relative;
+    transition: transform .2s; animation: pop .45s ease both;
+  }
+  .card:hover { transform: translateY(-3px) rotate(-.3deg); }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+  .card .body {
+    font-family: "Gowun Batang", serif; font-size: 16px; line-height: 1.8; word-break: break-word;
+    display: -webkit-box; -webkit-line-clamp: 10; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(0,0,0,.15); font-size: 13px; }
+  .card .meta b { font-weight: 700; }
+  .card .meta time { color: #7a6f80; }
+  .card .no { position: absolute; top: 12px; right: 14px; font-family: "Playfair Display", serif; font-style: italic; font-size: 13px; color: rgba(0,0,0,.25); }
+
+  .cream { background: var(--c-cream); } .pink { background: var(--c-pink); } .sky { background: var(--c-sky); }
+  .mint { background: var(--c-mint); } .lavender { background: var(--c-lavender); } .gold { background: var(--c-gold); }
+
+  .empty { text-align: center; padding: 80px 20px; color: var(--muted); }
+  .more-wrap { text-align: center; margin-top: 20px; }
+  .spinner { width: 28px; height: 28px; border: 3px solid rgba(255,255,255,.2); border-top-color: var(--gold); border-radius: 50%; animation: spin .8s linear infinite; margin: 40px auto; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 모달 */
+  .modal { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(8, 8, 20, .7); backdrop-filter: blur(4px); }
+  .modal.open { display: flex; animation: fadeIn .25s; }
+  .modal .card { cursor: default; width: min(620px, 100%); max-height: 86vh; overflow-y: auto; padding: 30px 28px 22px; margin: 0; }
+  .modal .card:hover { transform: none; }
+  .modal .card .body { -webkit-line-clamp: unset; display: block; font-size: 17px; }
+  .modal-close { position: absolute; top: 10px; right: 12px; border: 0; background: transparent; font-size: 22px; color: rgba(0,0,0,.4); }
+
+  .toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%) translateY(20px); z-index: 60; opacity: 0; pointer-events: none;
+    background: #fff; color: var(--ink); padding: 12px 20px; border-radius: 999px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: .3s; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+
+  footer { text-align: center; color: rgba(255,255,255,.35); font-size: 12px; padding: 24px; position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<canvas id="confetti"></canvas>
+
+<!-- 1) 비밀번호 화면 -->
+<section class="screen active" id="screen-gate">
+  <div class="center">
+    <div class="eyebrow" data-fill="eyebrow"></div>
+    <h1 class="big-number"><small>D+</small>1000</h1>
+    <p class="title" data-fill="title"></p>
+    <p class="subtitle" data-fill="dateline"></p>
+
+    <form class="gate-form glass" id="gate-form" autocomplete="off">
+      <label for="pw">입장 비밀번호</label>
+      <input class="input" id="pw" type="password" placeholder="비밀번호를 입력하세요" required />
+      <button class="btn-gold" type="submit" id="gate-btn">입장하기</button>
+      <p class="error" id="gate-error"></p>
+    </form>
+  </div>
+</section>
+
+<!-- 2) 메뉴 화면 -->
+<section class="screen" id="screen-menu">
+  <div class="center">
+    <div class="eyebrow" data-fill="eyebrow"></div>
+    <h1 class="big-number"><small>D+</small>1000</h1>
+    <p class="title" data-fill="title"></p>
+    <p class="subtitle" data-fill="message"></p>
+
+    <div class="menu-grid">
+      <button class="menu-card" data-go="write">
+        <span class="icon">💌</span>
+        <strong>메시지 남기기</strong>
+        <span class="desc">1000일을 축하하는 마음을 적어주세요</span>
+      </button>
+      <button class="menu-card" data-go="read">
+        <span class="icon">📖</span>
+        <strong>메시지 읽어보기</strong>
+        <span class="desc">모두가 남긴 축하 메시지 보기</span>
+      </button>
+    </div>
+    <p class="count-pill">지금까지 <b id="menu-count">0</b>개의 축하 메시지가 모였어요</p>
+  </div>
+</section>
+
+<!-- 3) 작성 화면 -->
+<section class="screen" id="screen-write">
+  <div class="topbar">
+    <span class="brand">D+1000</span>
+    <button class="btn-ghost" data-go="menu">← 처음으로</button>
+  </div>
+  <div class="write-wrap">
+    <h2 class="section-title">축하 메시지 남기기</h2>
+    <p class="section-sub" data-fill="writeSub"></p>
+
+    <div class="letter cream" id="letter">
+      <div class="row">
+        <label for="nick">보내는 사람</label>
+        <input class="nick-input" id="nick" maxlength="20" placeholder="닉네임 (20자 이내)" />
+      </div>
+
+      <div class="toolbar" id="toolbar">
+        <button class="tb" data-cmd="bold" title="굵게"><b>B</b></button>
+        <button class="tb" data-cmd="italic" title="기울임"><i>I</i></button>
+        <button class="tb" data-cmd="underline" title="밑줄"><u>U</u></button>
+        <button class="tb" data-cmd="strikeThrough" title="취소선"><s>S</s></button>
+        <span class="tb-sep"></span>
+        <span class="tb" title="글자 크기">
+          <select id="size-select" aria-label="글자 크기">
+            <option value="">크기</option>
+            <option value="2">작게</option>
+            <option value="3">보통</option>
+            <option value="5">크게</option>
+            <option value="6">아주 크게</option>
+          </select>
+        </span>
+        <span class="tb-sep"></span>
+        <button class="tb swatch" data-color="#2b2433" style="background:#2b2433" title="기본색"></button>
+        <button class="tb swatch" data-color="#d43d5c" style="background:#d43d5c" title="빨강"></button>
+        <button class="tb swatch" data-color="#e27a1f" style="background:#e27a1f" title="주황"></button>
+        <button class="tb swatch" data-color="#c08a12" style="background:#c08a12" title="금색"></button>
+        <button class="tb swatch" data-color="#2e8b57" style="background:#2e8b57" title="초록"></button>
+        <button class="tb swatch" data-color="#2f6fd1" style="background:#2f6fd1" title="파랑"></button>
+        <button class="tb swatch" data-color="#7b4fd6" style="background:#7b4fd6" title="보라"></button>
+        <span class="tb-sep"></span>
+        <button class="tb" data-cmd="justifyLeft" title="왼쪽 정렬">⇤</button>
+        <button class="tb" data-cmd="justifyCenter" title="가운데 정렬">↔</button>
+        <button class="tb" data-cmd="removeFormat" title="서식 지우기">⌫</button>
+        <span class="tb-sep"></span>
+        <button class="tb" data-emoji="🎉" title="이모지">🎉</button>
+        <button class="tb" data-emoji="💛" title="이모지">💛</button>
+        <button class="tb" data-emoji="🎂" title="이모지">🎂</button>
+        <button class="tb" data-emoji="✨" title="이모지">✨</button>
+      </div>
+
+      <div class="editor" id="editor" contenteditable="true" spellcheck="false"
+           data-placeholder="함께한 1000일 동안의 추억, 고마운 마음, 앞으로의 응원을 자유롭게 적어주세요."></div>
+
+      <div class="write-footer">
+        <div class="paper-colors" id="paper-colors">
+          <span style="font-size:13px;font-weight:700;margin-right:4px">편지지</span>
+          <button class="paper cream on" data-paper="cream" title="크림"></button>
+          <button class="paper pink" data-paper="pink" title="핑크"></button>
+          <button class="paper sky" data-paper="sky" title="하늘"></button>
+          <button class="paper mint" data-paper="mint" title="민트"></button>
+          <button class="paper lavender" data-paper="lavender" title="라벤더"></button>
+          <button class="paper gold" data-paper="gold" title="골드"></button>
+        </div>
+        <span class="counter" id="counter">0 / 1000</span>
+      </div>
+      <p class="write-error" id="write-error"></p>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:20px">
+      <button class="btn-gold" id="submit-btn">💌 메시지 보내기</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4) 읽기 화면 -->
+<section class="screen" id="screen-read">
+  <div class="topbar">
+    <span class="brand">D+1000</span>
+    <div style="display:flex;gap:8px">
+      <button class="btn-ghost" data-go="write">💌 남기기</button>
+      <button class="btn-ghost" data-go="menu">← 처음으로</button>
+    </div>
+  </div>
+  <div class="read-wrap">
+    <div class="read-head">
+      <div>
+        <h2 class="section-title">모두의 축하 메시지</h2>
+        <p class="section-sub" style="margin:0">총 <b id="read-count" style="color:var(--gold)">0</b>개의 마음이 모였어요</p>
+      </div>
+    </div>
+    <div class="masonry" id="list"></div>
+    <div class="more-wrap"><button class="btn-ghost" id="more-btn" style="display:none">더 보기</button></div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="card" id="modal-card"></div></div>
+<div class="toast" id="toast"></div>
+<footer data-fill="footer"></footer>
+
+<script>
+/* ===================== 설정 (여기만 바꾸면 됩니다) ===================== */
+const CONFIG = {
+  streamerName: "스트리머",        // 스트리머 이름
+  startDate: "2024-03-05",         // 첫 방송 날짜 (YYYY-MM-DD) → 1000일째 날짜 자동 계산
+  message: "함께해 주셔서 고마워요. 앞으로의 날들도 함께해요!",
+};
+/* ===================================================================== */
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const MAX_TEXT = 1000;
+
+// ---------- 텍스트 채우기 ----------
+(function fillTexts() {
+  const start = new Date(CONFIG.startDate + "T00:00:00");
+  const d1000 = new Date(start); d1000.setDate(start.getDate() + 999); // 첫날 = 1일
+  const fmt = (d) => `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
+  const texts = {
+    eyebrow: `${CONFIG.streamerName} · 1000 Days`,
+    title: `${CONFIG.streamerName}님의 방송 1000일을 축하합니다`,
+    dateline: `${fmt(start)} 첫 방송 — ${fmt(d1000)} 1000일`,
+    message: CONFIG.message,
+    writeSub: `${CONFIG.streamerName}님에게 전할 이야기를 편지처럼 적어주세요.`,
+    footer: `Made with 💛 for ${CONFIG.streamerName}'s 1000th day`,
+  };
+  $$("[data-fill]").forEach((el) => (el.textContent = texts[el.dataset.fill] ?? ""));
+})();
+
+// ---------- 반짝이 배경 ----------
+(function stars() {
+  const box = $("#stars");
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement("span");
+    s.className = "star";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.setProperty("--d", 3 + Math.random() * 5 + "s");
+    s.style.setProperty("--delay", Math.random() * 6 + "s");
+    const size = 1 + Math.random() * 2.5;
+    s.style.width = s.style.height = size + "px";
+    box.appendChild(s);
+  }
+})();
+
+// ---------- 폭죽 ----------
+function confetti() {
+  const cv = $("#confetti"), ctx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const colors = ["#f3c969", "#ffe7a8", "#ff9eb0", "#a9c8ff", "#b8f0d4", "#d6c4ff"];
+  const parts = Array.from({ length: 160 }, () => ({
+    x: cv.width / 2 + (Math.random() - .5) * 200, y: cv.height * .45,
+    vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4,
+    r: 4 + Math.random() * 5, c: colors[(Math.random() * colors.length) | 0],
+    rot: Math.random() * 6, vr: (Math.random() - .5) * .3, life: 0,
+  }));
+  let frame = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    parts.forEach((p) => {
+      p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, 1 - frame / 140);
+      ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); ctx.restore();
+    });
+    if (++frame < 140) requestAnimationFrame(tick); else ctx.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+// ---------- API ----------
+let password = sessionStorage.getItem("d1000-pw") || "";
+
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    ...options,
+    headers: {
+      "content-type": "application/json",
+      "X-Site-Password": encodeURIComponent(password),
+      ...(options.headers || {}),
+    },
+  });
+  let data = {};
+  try { data = await res.json(); } catch {}
+  if (res.status === 401) {
+    sessionStorage.removeItem("d1000-pw"); password = "";
+    go("gate");
+    throw new Error(data.error || "비밀번호를 다시 입력해 주세요.");
+  }
+  if (!res.ok) throw new Error(data.error || "요청에 실패했어요.");
+  return data;
+}
+
+// ---------- 화면 전환 ----------
+function go(name) {
+  $$(".screen").forEach((s) => s.classList.remove("active"));
+  $("#screen-" + name).classList.add("active");
+  scrollTo(0, 0);
+  if (name === "read") loadList(true);
+  if (name === "menu") refreshCount();
+  if (name === "write") setTimeout(() => $("#nick").focus(), 50);
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-go]");
+  if (b) go(b.dataset.go);
+});
+
+async function refreshCount() {
+  try { const d = await api("/api/auth", { method: "POST" }); $("#menu-count").textContent = d.total; } catch {}
+}
+
+// ---------- 비밀번호 ----------
+$("#gate-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#gate-btn"), err = $("#gate-error");
+  password = $("#pw").value;
+  btn.disabled = true; err.textContent = "";
+  try {
+    const d = await api("/api/auth", { method: "POST" });
+    sessionStorage.setItem("d1000-pw", password);
+    $("#menu-count").textContent = d.total;
+    $("#pw").value = "";
+    go("menu"); confetti();
+  } catch (ex) {
+    err.textContent = ex.message;
+    $("#gate-form").classList.remove("shake"); void $("#gate-form").offsetWidth; $("#gate-form").classList.add("shake");
+  } finally { btn.disabled = false; }
+});
+
+// 새로고침해도 같은 탭에서는 다시 입력하지 않도록
+if (password) api("/api/auth", { method: "POST" }).then((d) => { $("#menu-count").textContent = d.total; go("menu"); }).catch(() => {});
+
+// ---------- 에디터 ----------
+const editor = $("#editor");
+let paper = "cream";
+try { document.execCommand("styleWithCSS", false, true); } catch {}
+
+$("#toolbar").addEventListener("mousedown", (e) => {
+  if (e.target.closest("select")) return;
+  if (e.target.closest(".tb")) e.preventDefault(); // 선택 영역 유지
+});
+$("#toolbar").addEventListener("click", (e) => {
+  const b = e.target.closest("button.tb"); if (!b) return;
+  editor.focus();
+  if (b.dataset.cmd) document.execCommand(b.dataset.cmd, false, null);
+  if (b.dataset.color) document.execCommand("foreColor", false, b.dataset.color);
+  if (b.dataset.emoji) document.execCommand("insertText", false, b.dataset.emoji);
+  updateState();
+});
+$("#size-select").addEventListener("change", (e) => {
+  if (!e.target.value) return;
+  editor.focus();
+  document.execCommand("fontSize", false, e.target.value);
+  e.target.value = "";
+  updateState();
+});
+
+// 붙여넣기는 서식 없는 글자로
+editor.addEventListener("paste", (e) => {
+  e.preventDefault();
+  const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+  document.execCommand("insertText", false, text);
+});
+editor.addEventListener("drop", (e) => e.preventDefault());
+
+function plainLength() { return editor.innerText.replace(/\n$/, "").trim().length; }
+function updateState() {
+  const n = plainLength(), c = $("#counter");
+  c.textContent = `${n} / ${MAX_TEXT}`; c.classList.toggle("over", n > MAX_TEXT);
+  ["bold", "italic", "underline", "strikeThrough"].forEach((cmd) => {
+    const btn = $(`[data-cmd="${cmd}"]`);
+    try { btn.classList.toggle("on", document.queryCommandState(cmd)); } catch {}
+  });
+  if (!editor.textContent.trim() && !editor.querySelector("br + *")) {
+    if (editor.innerHTML === "<br>") editor.innerHTML = "";
+  }
+}
+editor.addEventListener("input", updateState);
+document.addEventListener("selectionchange", () => { if (document.activeElement === editor) updateState(); });
+
+$("#paper-colors").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-paper]"); if (!b) return;
+  paper = b.dataset.paper;
+  $$("[data-paper]").forEach((x) => x.classList.toggle("on", x === b));
+  $("#letter").className = "letter " + paper;
+});
+
+$("#submit-btn").addEventListener("click", async () => {
+  const err = $("#write-error"), btn = $("#submit-btn");
+  const nickname = $("#nick").value.trim();
+  const n = plainLength();
+  err.textContent = "";
+  if (!nickname) { err.textContent = "닉네임을 입력해 주세요."; $("#nick").focus(); return; }
+  if (!n) { err.textContent = "메시지 내용을 입력해 주세요."; editor.focus(); return; }
+  if (n > MAX_TEXT) { err.textContent = `메시지는 ${MAX_TEXT}자까지 쓸 수 있어요.`; return; }
+
+  btn.disabled = true; btn.textContent = "보내는 중…";
+  try {
+    await api("/api/messages", {
+      method: "POST",
+      body: JSON.stringify({ nickname, content: sanitize(editor.innerHTML), color: paper }),
+    });
+    editor.innerHTML = ""; $("#nick").value = ""; updateState();
+    confetti(); toast("축하 메시지가 전달됐어요 💛");
+    setTimeout(() => go("read"), 700);
+  } catch (ex) {
+    err.textContent = ex.message;
+  } finally { btn.disabled = false; btn.textContent = "💌 메시지 보내기"; }
+});
+
+// ---------- HTML 정리 (허용된 서식만 남김) ----------
+const ALLOWED_TAGS = new Set(["B", "STRONG", "I", "EM", "U", "S", "STRIKE", "BR", "DIV", "P", "SPAN", "FONT"]);
+const DROP_TAGS = new Set(["SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "SVG", "MATH", "TEMPLATE", "IMG", "VIDEO", "AUDIO", "LINK", "META"]);
+const SIZE_WORDS = /^(x-small|small|medium|large|x-large|xx-large|xxx-large)$/;
+const COLOR_RE = /^(#[0-9a-f]{3,8}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*[\d.]+\s*)?\))$/i;
+
+function safeStyle(style) {
+  const out = [];
+  style.split(";").forEach((decl) => {
+    const i = decl.indexOf(":"); if (i < 0) return;
+    const prop = decl.slice(0, i).trim().toLowerCase();
+    const val = decl.slice(i + 1).trim().toLowerCase();
+    if (prop === "color" && COLOR_RE.test(val)) out.push(`color:${val}`);
+    else if (prop === "font-size" && SIZE_WORDS.test(val)) out.push(`font-size:${val}`);
+    else if (prop === "text-align" && /^(left|center|right)$/.test(val)) out.push(`text-align:${val}`);
+    else if (prop === "font-weight" && /^(bold|700)$/.test(val)) out.push("font-weight:bold");
+    else if (prop === "font-style" && val === "italic") out.push("font-style:italic");
+    else if (/^text-decoration(-line)?$/.test(prop) && /^(underline|line-through|underline line-through|line-through underline)$/.test(val)) out.push(`text-decoration:${val}`);
+  });
+  return out.join(";");
+}
+function cleanNode(node) {
+  [...node.childNodes].forEach((ch) => {
+    if (ch.nodeType === Node.TEXT_NODE) return;
+    if (ch.nodeType !== Node.ELEMENT_NODE) { ch.remove(); return; }
+    if (DROP_TAGS.has(ch.tagName)) { ch.remove(); return; }
+    cleanNode(ch);
+    if (!ALLOWED_TAGS.has(ch.tagName)) { ch.replaceWith(...ch.childNodes); return; }
+    const style = ch.getAttribute("style") || "";
+    const color = ch.getAttribute("color"), size = ch.getAttribute("size");
+    [...ch.attributes].forEach((a) => ch.removeAttribute(a.name));
+    const s = safeStyle(style); if (s) ch.setAttribute("style", s);
+    if (ch.tagName === "FONT") {
+      if (color && COLOR_RE.test(color)) ch.setAttribute("color", color);
+      if (size && /^[1-7]$/.test(size)) ch.setAttribute("size", size);
+    }
+  });
+}
+function sanitize(html) {
+  const doc = new DOMParser().parseFromString(`<div id="r">${html}</div>`, "text/html");
+  const root = doc.getElementById("r");
+  if (!root) return "";
+  cleanNode(root);
+  return root.innerHTML;
+}
+
+// ---------- 목록 ----------
+let cursor = null, loading = false, cache = new Map();
+
+function formatDate(s) {
+  const d = new Date(s.replace(" ", "T") + "Z"); // D1은 UTC 저장
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+function buildCard(m, inModal = false) {
+  const card = inModal ? $("#modal-card") : document.createElement("article");
+  card.className = "card " + (["cream","pink","sky","mint","lavender","gold"].includes(m.color) ? m.color : "cream");
+  card.innerHTML = "";
+  if (inModal) {
+    const x = document.createElement("button"); x.className = "modal-close"; x.textContent = "×"; x.onclick = closeModal; card.appendChild(x);
+  } else {
+    const no = document.createElement("span"); no.className = "no"; no.textContent = "No." + m.id; card.appendChild(no);
+  }
+  const body = document.createElement("div"); body.className = "body"; body.innerHTML = sanitize(m.content);
+  const meta = document.createElement("div"); meta.className = "meta";
+  const who = document.createElement("b"); who.textContent = "From. " + m.nickname;
+  const when = document.createElement("time"); when.textContent = formatDate(m.created_at);
+  meta.append(who, when); card.append(body, meta);
+  if (!inModal) card.addEventListener("click", () => openModal(m.id));
+  return card;
+}
+async function loadList(reset) {
+  if (loading) return; loading = true;
+  const list = $("#list"), more = $("#more-btn");
+  if (reset) { cursor = null; cache.clear(); list.innerHTML = '<div class="spinner"></div>'; more.style.display = "none"; }
+  try {
+    const q = cursor ? `?before=${cursor}` : "";
+    const d = await api("/api/messages" + q);
+    if (reset) list.innerHTML = "";
+    $("#read-count").textContent = d.total;
+    if (reset && d.messages.length === 0) {
+      list.innerHTML = '<div class="empty" style="column-span:all">아직 메시지가 없어요.<br/>첫 번째 축하 메시지를 남겨주세요 💌</div>';
+    }
+    d.messages.forEach((m, i) => {
+      cache.set(m.id, m);
+      const c = buildCard(m); c.style.animationDelay = Math.min(i * 40, 600) + "ms"; list.appendChild(c);
+    });
+    if (d.messages.length) cursor = d.messages[d.messages.length - 1].id;
+    more.style.display = d.hasMore ? "inline-block" : "none";
+  } catch (ex) {
+    if (reset) list.innerHTML = `<div class="empty" style="column-span:all"></div>`, list.firstChild.textContent = ex.message;
+    else toast(ex.message);
+  } finally { loading = false; }
+}
+$("#more-btn").addEventListener("click", () => loadList(false));
+
+function openModal(id) { const m = cache.get(id); if (!m) return; buildCard(m, true); $("#modal").classList.add("open"); }
+function closeModal() { $("#modal").classList.remove("open"); }
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+</script>
+</body>
+</html>
