@@ -272,7 +272,6 @@
     <div class="ears">🐾</div>
     <h1 class="big-number"><small>D+</small>1000</h1>
     <p class="title" id="home-title"></p>
-    <p class="subtitle" data-fill="message"></p>
     <div class="dday" id="dday"></div>
     <div class="journey glass" id="journey" style="margin-top:22px;padding:6px 8px"></div>
 
@@ -439,7 +438,6 @@ const CONFIG = {
   fanName: "해냥이",                // 팬 애칭
   startDate: "2024-03-20",          // 첫 방송 날짜 (첫날 = 1일)
   anniversaryDate: "2026-12-14",    // 1000일 기념일
-  message: "매일 밤 함께 놀아준 해냥이들, 고마워연! 앞으로도 쭉 같이 가자 🩵",
   // 첫 화면에 보이는 발자취 (date: 표시용 글자, text: 설명)
   journey: [
     { date: "2024.03.20", text: "치지직에서 첫 방송" },
@@ -468,7 +466,6 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
   const C = CONFIG;
   const texts = {
     eyebrow: `🩵 ${C.streamerName} · 1000 DAYS`,
-    message: C.message,
     writeDesc: `${C.callName}에게 1000일 축하 편지를 보내요`,
     thanks: `${C.callName}에게 소중히 전해 줄게요. 같이 축하해 줘서 고마워연!`,
     writeSub: `${C.callName}에게 전하고 싶은 이야기를 편지처럼 적어주세요. 서식과 편지지 색도 고를 수 있어요.`,
