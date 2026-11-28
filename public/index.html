@@ -477,7 +477,7 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
   $$("[data-fill]").forEach((el) => (el.textContent = texts[el.dataset.fill] ?? ""));
   $$('[data-fill-html="count"]').forEach((el) => (el.innerHTML = `지금까지 <b id="home-count">0</b>통의 ${esc(C.fanName)} 편지가 모였어요`));
 
-  $("#home-title").innerHTML = `<span class="hl">${esc(C.streamerName)}</span> 방송 1000일 축하해써연!`;
+  $("#home-title").innerHTML = `<span class="hl">${esc(C.streamerName)}</span> 방송 1000일을 함께 축하해연!`;
 
   let dd;
   if (left > 0) dd = `<span>함께한 지 <b>${dayNo}일째</b></span><span>1000일까지 <b>D-${left}</b></span>`;
