@@ -437,7 +437,8 @@ const CONFIG = {
   streamerName: "이써연",
   callName: "써연이",               // 친근하게 부르는 이름
   fanName: "해냥이",                // 팬 애칭
-  startDate: "2024-03-20",          // 첫 방송 날짜 → 첫날을 1일로 세서 1000일째 날짜 자동 계산
+  startDate: "2024-03-20",          // 첫 방송 날짜 (첫날 = 1일)
+  anniversaryDate: "2026-12-14",    // 1000일 기념일
   message: "매일 밤 함께 놀아준 해냥이들, 고마워연! 앞으로도 쭉 같이 가자 🩵",
   // 첫 화면에 보이는 발자취 (date: 표시용 글자, text: 설명)
   journey: [
@@ -458,10 +459,10 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 (function fillTexts() {
   const DAY = 86400000;
   const start = new Date(CONFIG.startDate + "T00:00:00");
-  const d1000 = new Date(start); d1000.setDate(start.getDate() + 999); // 첫날 = 1일
+  const d1000 = new Date(CONFIG.anniversaryDate + "T00:00:00");
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const dayNo = Math.round((today - start) / DAY) + 1;   // 오늘이 며칠째인지
-  const left = 1000 - dayNo;
+  const dayNo = Math.round((today - start) / DAY) + 1;   // 오늘이 며칠째인지 (첫날 = 1일)
+  const left = Math.round((d1000 - today) / DAY);        // 기념일까지 남은 날
   const fmt = (d) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
 
   const C = CONFIG;
