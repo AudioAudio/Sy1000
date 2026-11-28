@@ -11,12 +11,18 @@
 스트리머 비밀번호는 1000일 기념일(2026-12-14 0시, 한국 시간)부터 열립니다. 그 전에는 관리자만 볼 수 있어요.
 여는 시각을 바꾸려면 환경변수 `STREAMER_OPEN_AT` 에 `2026-12-14T00:00:00+09:00` 형식으로 넣으세요.
 
+금칙어: 닉네임에 금칙어가 있으면 저장하지 않고, 메시지 속 금칙어는 `*` 로 가려서 저장합니다.
+띄어쓰기·특수문자를 끼워 넣은 경우(`씨 발`, `씨.발`)와 서식 태그를 넘나드는 경우도 걸러요.
+목록은 `lib/badwords.js` 에서 고치거나, 환경변수 `BANNED_WORDS` 에 쉼표로 구분해 추가할 수 있어요.
+
 도배 방지: 같은 사람(IP)은 10분에 3개까지만 보낼 수 있고, 봇이 채우는 숨은 입력칸이 있습니다.
 Cloudflare Pages + Pages Functions + D1 으로 동작합니다.
 
 ```
 public/index.html            화면 (첫 화면 → 작성 / 비밀번호 → 읽기)
 lib/auth.js                  비밀번호 검사 (관리자/스트리머)
+lib/badwords.js              금칙어 목록
+lib/filter.js                금칙어 검사·가리기
 functions/api/auth.js        비밀번호 확인 + 역할
 functions/api/stats.js       모인 메시지 개수 (공개)
 functions/api/messages.js    저장(POST, 공개) / 목록(GET) / 삭제(DELETE, 관리자)

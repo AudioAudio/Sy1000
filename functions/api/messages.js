@@ -2,6 +2,7 @@
 // GET    /api/messages?before=<id>  관리자·스트리머 비밀번호 필요
 // DELETE /api/messages?id=<id>      관리자 비밀번호 필요
 import { json, requireRole, sha256, toHex } from "../../lib/auth.js";
+import { hasBannedWord, maskHtml, maskText } from "../../lib/filter.js";
 
 const COLORS = ["cream", "pink", "sky", "mint", "lavender", "gold"];
 const MAX_NICK = 20;
@@ -52,8 +53,15 @@ export async function onRequestGet({ request, env }) {
   ]);
 
   const hasMore = results.length > limit;
+  // 금칙어 목록이 나중에 바뀌어도 기존 메시지에 적용되도록 보여줄 때도 한 번 더 가림
+  const list = (hasMore ? results.slice(0, limit) : results).map((m) => ({
+    ...m,
+    nickname: maskText(m.nickname, env),
+    content: maskHtml(m.content, env),
+  }));
+
   return json({
-    messages: hasMore ? results.slice(0, limit) : results,
+    messages: list,
     hasMore,
     total: count?.total ?? 0,
     role: auth.role,
@@ -77,9 +85,10 @@ export async function onRequestPost({ request, env }) {
 
   if (!nickname) return json({ error: "닉네임을 입력해 주세요." }, 400);
   if ([...nickname].length > MAX_NICK) return json({ error: `닉네임은 ${MAX_NICK}자까지 가능해요.` }, 400);
+  if (hasBannedWord(nickname, env)) return json({ error: "사용할 수 없는 닉네임이에요. 다른 닉네임으로 바꿔 주세요." }, 400);
   if (raw.length > MAX_HTML) return json({ error: "메시지가 너무 길어요." }, 400);
 
-  const content = roughSanitize(raw);
+  const content = maskHtml(roughSanitize(raw), env); // 금칙어는 * 로 가려서 저장
   const len = textLength(content);
   if (len === 0) return json({ error: "메시지 내용을 입력해 주세요." }, 400);
   if (len > MAX_TEXT) return json({ error: `메시지는 ${MAX_TEXT}자까지 가능해요.` }, 400);
