@@ -3,199 +3,251 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>D+1000 · 방송 1000일 축하 메시지</title>
+<title>이써연 방송 1000일 축하해써연! 🩵</title>
+<meta name="description" content="이써연 방송 1000일을 축하하는 해냥이들의 메시지" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩵</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Playfair+Display:ital,wght@1,700;1,900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
   :root {
-    --night: #12142b;
-    --night-2: #1c1f42;
-    --gold: #f3c969;
-    --gold-2: #ffe7a8;
-    --ink: #2b2433;
-    --muted: #a9a6c9;
-    --radius: 18px;
-    --c-cream: #fff6e4;
-    --c-pink: #ffe1ea;
-    --c-sky: #ddeeff;
-    --c-mint: #dcf5ea;
-    --c-lavender: #ece3ff;
-    --c-gold: #fff0c2;
+    --sky: #8fd0ff;
+    --sky-deep: #4aa8f0;
+    --sky-ink: #2b6fb3;
+    --lav: #c9b8ff;
+    --pink: #ffc4dc;
+    --cream: #fffaf2;
+    --ink: #2c3550;
+    --muted: #6f7a96;
+    --line: rgba(74, 168, 240, .22);
+    --radius: 22px;
+    --c-cream: #fff8ea;
+    --c-pink: #ffe6ef;
+    --c-sky: #e2f2ff;
+    --c-mint: #e0f6ee;
+    --c-lavender: #eee8ff;
+    --c-gold: #fff2c9;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
   body {
-    font-family: "Pretendard", system-ui, sans-serif;
-    color: #f4f1ff;
+    font-family: "Pretendard", "Gowun Dodum", system-ui, sans-serif;
+    color: var(--ink);
     background:
-      radial-gradient(1200px 700px at 80% -10%, #3a2b6b 0%, transparent 60%),
-      radial-gradient(900px 600px at -10% 110%, #5b2b55 0%, transparent 55%),
-      linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+      radial-gradient(900px 600px at 85% -5%, #ffe3f0 0%, transparent 60%),
+      radial-gradient(900px 700px at -10% 30%, #e6ddff 0%, transparent 55%),
+      radial-gradient(1000px 700px at 60% 110%, #d3ecff 0%, transparent 60%),
+      linear-gradient(180deg, #f3f9ff 0%, #eaf4ff 50%, #f6f0ff 100%);
     background-attachment: fixed;
     overflow-x: hidden;
   }
   button { font: inherit; cursor: pointer; }
 
-  /* 반짝이 배경 */
-  #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  .star {
-    position: absolute; width: 3px; height: 3px; border-radius: 50%;
-    background: var(--gold-2); opacity: 0;
-    animation: twinkle var(--d, 4s) ease-in-out infinite; animation-delay: var(--delay, 0s);
-    box-shadow: 0 0 6px var(--gold);
+  /* 떠다니는 장식 (발바닥, 하트, 구름) */
+  #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .float {
+    position: absolute; bottom: -60px; opacity: 0; user-select: none;
+    animation: floatUp var(--d, 18s) linear infinite; animation-delay: var(--delay, 0s);
   }
-  @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.6); } 50% { opacity: .9; transform: scale(1); } }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: var(--o, .5); }
+    90% { opacity: var(--o, .5); }
+    100% { transform: translateY(-115vh) rotate(var(--r, 20deg)); opacity: 0; }
+  }
+  .cloud {
+    position: absolute; background: #fff; border-radius: 999px; opacity: .7; filter: blur(.5px);
+    animation: drift var(--d, 60s) linear infinite; animation-delay: var(--delay, 0s);
+  }
+  .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+  .cloud::before { width: 55%; height: 160%; left: 15%; bottom: 20%; }
+  .cloud::after { width: 40%; height: 120%; right: 12%; bottom: 25%; }
+  @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
 
   .screen { position: relative; z-index: 1; min-height: 100vh; display: none; }
   .screen.active { display: block; animation: fadeIn .5s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-  /* 공통 히어로 */
-  .center { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; }
-  .eyebrow { letter-spacing: .35em; font-size: 13px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
-  .big-number {
-    font-family: "Playfair Display", serif; font-style: italic; font-weight: 900;
-    font-size: clamp(96px, 22vw, 200px); line-height: .9; margin: 0;
-    background: linear-gradient(180deg, var(--gold-2) 10%, var(--gold) 55%, #c98d2e 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 6px 30px rgba(243, 201, 105, .35));
+  /* 히어로 */
+  .center { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 20px; text-align: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px; font-family: "Jua", sans-serif;
+    font-size: 15px; color: var(--sky-ink); background: rgba(255,255,255,.75); border: 1px solid var(--line);
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(74,168,240,.12);
   }
-  .big-number small { font-size: .35em; vertical-align: top; margin-right: .08em; }
-  .title { font-family: "Gowun Batang", serif; font-size: clamp(20px, 4vw, 28px); margin: 18px 0 6px; font-weight: 700; }
-  .subtitle { color: var(--muted); font-size: 15px; margin: 0; line-height: 1.6; }
+  .big-number {
+    font-family: "Fredoka", "Jua", sans-serif; font-weight: 700;
+    font-size: clamp(100px, 23vw, 210px); line-height: .9; margin: 0; letter-spacing: -.02em;
+    background: linear-gradient(180deg, #b9e3ff 0%, var(--sky-deep) 55%, #7c8cff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 0 #fff) drop-shadow(0 12px 30px rgba(74,168,240,.35));
+    position: relative;
+  }
+  .big-number small { font-size: .32em; vertical-align: top; margin-right: .06em; }
+  .ears { font-size: clamp(28px, 6vw, 44px); line-height: 1; margin-bottom: -6px; }
+  .title { font-family: "Jua", sans-serif; font-size: clamp(24px, 5vw, 34px); margin: 18px 0 8px; font-weight: 400; color: var(--ink); }
+  .title .hl { color: var(--sky-deep); }
+  .subtitle { color: var(--muted); font-size: 15px; margin: 0; line-height: 1.7; }
+
+  .dday {
+    margin-top: 16px; display: inline-flex; gap: 10px; align-items: center; padding: 8px 16px; border-radius: 999px;
+    background: linear-gradient(90deg, #ffe0ee, #e3f1ff); font-family: "Jua", sans-serif; font-size: 16px; color: var(--ink);
+    border: 1px solid #fff; box-shadow: 0 6px 18px rgba(255,150,190,.2);
+  }
+  .dday { flex-wrap: wrap; justify-content: center; }
+  .dday > span { white-space: nowrap; }
+  .dday b { color: #ff6fa5; font-weight: 400; }
+
+  .journey { display: flex; align-items: stretch; gap: 0; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
+  .stop { padding: 10px 16px; text-align: center; min-width: 120px; }
+  .stop .d { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 13px; color: var(--sky-ink); }
+  .stop .t { font-size: 14px; color: var(--ink); margin-top: 2px; }
+  .stop + .stop { border-left: 2px dotted var(--line); }
+  .stop.goal .t { font-family: "Jua", sans-serif; color: #ff6fa5; font-size: 15px; }
 
   .glass {
-    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255,255,255,.72); border: 1px solid #fff;
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-radius: var(--radius);
+    border-radius: var(--radius); box-shadow: 0 16px 40px rgba(74,168,240,.15);
   }
 
   /* 비밀번호 */
-  .gate-form { margin-top: 36px; padding: 22px; width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; }
-  .gate-form label { font-size: 14px; color: var(--muted); text-align: left; }
+  .gate-form { margin-top: 30px; padding: 24px; width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; }
+  .gate-form label { font-size: 14px; color: var(--muted); text-align: left; font-weight: 600; }
   .input {
-    width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18);
-    background: rgba(0,0,0,.25); color: #fff; font-size: 16px; outline: none; transition: border-color .2s;
+    width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid #d6e9fb;
+    background: #fff; color: var(--ink); font-size: 16px; outline: none; transition: border-color .2s;
   }
-  .input:focus { border-color: var(--gold); }
+  .input:focus { border-color: var(--sky-deep); }
   .btn-gold {
-    padding: 14px 18px; border: 0; border-radius: 12px; font-weight: 700; font-size: 16px; color: #3a2a06;
-    background: linear-gradient(180deg, var(--gold-2), var(--gold)); box-shadow: 0 6px 20px rgba(243,201,105,.3);
-    transition: transform .15s, box-shadow .15s;
+    padding: 14px 20px; border: 0; border-radius: 16px; font-family: "Jua", sans-serif; font-size: 18px; color: #fff;
+    background: linear-gradient(180deg, #6fc2ff, var(--sky-deep)); box-shadow: 0 6px 0 #3b8fd3, 0 12px 24px rgba(74,168,240,.35);
+    transition: transform .12s, box-shadow .12s;
   }
-  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(243,201,105,.4); }
-  .btn-gold:disabled { opacity: .6; transform: none; cursor: wait; }
-  .error { color: #ff9eb0; font-size: 14px; min-height: 20px; margin: 0; }
+  .btn-gold:hover { transform: translateY(-1px); }
+  .btn-gold:active { transform: translateY(4px); box-shadow: 0 2px 0 #3b8fd3, 0 6px 14px rgba(74,168,240,.3); }
+  .btn-gold:disabled { opacity: .6; cursor: wait; }
+  .error { color: #e2557f; font-size: 14px; min-height: 20px; margin: 0; }
   .shake { animation: shake .4s; }
   @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
 
   /* 메뉴 */
-  .menu-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: min(640px, 100%); }
+  .menu-grid { margin-top: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: min(640px, 100%); }
   .menu-card {
-    padding: 30px 20px; text-align: center; color: #fff; border: 1px solid rgba(255,255,255,.14);
-    background: rgba(255,255,255,.06); border-radius: 22px; transition: transform .2s, background .2s, border-color .2s;
+    padding: 28px 20px; text-align: center; color: var(--ink); border: 2px solid #fff;
+    background: rgba(255,255,255,.7); border-radius: 26px; box-shadow: 0 14px 34px rgba(74,168,240,.15);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
   }
-  .menu-card.primary { background: linear-gradient(180deg, rgba(243,201,105,.22), rgba(243,201,105,.08)); border-color: rgba(243,201,105,.5); }
-  .menu-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.1); border-color: var(--gold); }
-  .menu-card .icon { font-size: 40px; display: block; margin-bottom: 10px; }
-  .menu-card strong { display: block; font-size: 19px; margin-bottom: 6px; }
+  .menu-card:hover { transform: translateY(-4px) rotate(-.5deg); border-color: var(--sky); box-shadow: 0 18px 40px rgba(74,168,240,.25); }
+  .menu-card.primary { background: linear-gradient(160deg, #ffffff 0%, #dff0ff 100%); border-color: #bfe3ff; }
+  .menu-card .icon { font-size: 40px; display: block; margin-bottom: 8px; }
+  .menu-card strong { display: block; font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; margin-bottom: 6px; }
   .menu-card span.desc { font-size: 14px; color: var(--muted); }
-  .count-pill { margin-top: 24px; font-size: 14px; color: var(--muted); }
-  .count-pill b { color: var(--gold); }
-  @media (max-width: 520px) { .menu-grid { grid-template-columns: 1fr; } }
+  .count-pill { margin-top: 24px; font-size: 15px; color: var(--muted); }
+  .count-pill b { color: var(--sky-deep); font-family: "Fredoka", sans-serif; font-size: 18px; }
+  @media (max-width: 520px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .journey { flex-wrap: nowrap; width: 100%; }
+    .stop { min-width: 0; flex: 1; padding: 8px 4px; }
+    .stop .t { font-size: 12px; }
+    .stop.goal .t { font-size: 13px; }
+    .dday { font-size: 14px; padding: 8px 14px; gap: 2px 8px; }
+  }
 
   /* 상단바 */
   .topbar {
     position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 20px; background: rgba(18, 20, 43, .75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    padding: 12px 20px; background: rgba(255,255,255,.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  .topbar .brand { font-family: "Playfair Display", serif; font-style: italic; font-weight: 900; color: var(--gold); font-size: 20px; }
-  .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 14px; }
-  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .topbar .brand { font-family: "Fredoka", sans-serif; font-weight: 700; color: var(--sky-deep); font-size: 20px; }
+  .topbar .brand span { font-family: "Jua", sans-serif; font-weight: 400; color: var(--ink); font-size: 15px; margin-left: 6px; }
+  .btn-ghost { background: #fff; border: 1.5px solid #d6e9fb; color: var(--ink); padding: 8px 14px; border-radius: 999px; font-size: 14px; }
+  .btn-ghost:hover { border-color: var(--sky-deep); color: var(--sky-deep); }
 
   /* 작성 화면 */
   .write-wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
-  .section-title { font-family: "Gowun Batang", serif; font-size: 26px; margin: 0 0 6px; }
+  .section-title { font-family: "Jua", sans-serif; font-weight: 400; font-size: 30px; margin: 0 0 6px; }
   .section-sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
 
-  .letter { border-radius: 22px; padding: 22px; color: var(--ink); transition: background .3s; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .letter { border-radius: 26px; padding: 22px; color: var(--ink); transition: background .3s; box-shadow: 0 20px 50px rgba(74,168,240,.2); border: 2px solid #fff; position: relative; }
+  .letter::after { content: "🐾"; position: absolute; right: 18px; bottom: -18px; font-size: 30px; transform: rotate(-15deg); }
   .letter .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
   .letter label { font-weight: 700; font-size: 14px; }
   .nick-input {
-    flex: 1; min-width: 160px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(0,0,0,.12);
-    background: rgba(255,255,255,.7); font-size: 15px; color: var(--ink); outline: none;
+    flex: 1; min-width: 160px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid rgba(0,0,0,.08);
+    background: rgba(255,255,255,.8); font-size: 15px; color: var(--ink); outline: none;
   }
-  .nick-input:focus { border-color: #c98d2e; }
+  .nick-input:focus { border-color: var(--sky-deep); }
 
-  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.65); border: 1px solid rgba(0,0,0,.08); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 14px; background: rgba(255,255,255,.75); border: 1px solid rgba(0,0,0,.06); }
   .tb {
-    min-width: 36px; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid transparent; background: transparent;
+    min-width: 36px; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid transparent; background: transparent;
     color: var(--ink); font-size: 15px; display: inline-flex; align-items: center; justify-content: center;
   }
-  .tb:hover { background: rgba(0,0,0,.06); }
-  .tb.on { background: var(--ink); color: #fff; }
-  .tb-sep { width: 1px; background: rgba(0,0,0,.12); margin: 4px 2px; }
+  .tb:hover { background: rgba(74,168,240,.1); }
+  .tb.on { background: var(--sky-deep); color: #fff; }
+  .tb-sep { width: 1px; background: rgba(0,0,0,.1); margin: 4px 2px; }
   .tb.swatch { min-width: 22px; width: 22px; height: 22px; margin: 7px 2px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); padding: 0; }
   .tb.swatch:hover { transform: scale(1.15); }
   .tb select { border: 0; background: transparent; font: inherit; color: var(--ink); outline: none; cursor: pointer; }
 
   .editor {
-    margin-top: 12px; min-height: 260px; max-height: 60vh; overflow-y: auto; padding: 18px 20px; border-radius: 14px;
-    background: rgba(255,255,255,.75); border: 1px solid rgba(0,0,0,.08); outline: none;
-    font-family: "Gowun Batang", serif; font-size: 17px; line-height: 1.85; word-break: break-word;
-    background-image: repeating-linear-gradient(transparent 0 calc(1.85em - 1px), rgba(0,0,0,.06) calc(1.85em - 1px) 1.85em);
+    margin-top: 12px; min-height: 260px; max-height: 60vh; overflow-y: auto; padding: 18px 20px; border-radius: 16px;
+    background: rgba(255,255,255,.82); border: 1.5px solid rgba(0,0,0,.06); outline: none;
+    font-family: "Gowun Dodum", sans-serif; font-size: 17px; line-height: 1.85; word-break: break-word;
+    background-image: repeating-linear-gradient(transparent 0 calc(1.85em - 1px), rgba(74,168,240,.13) calc(1.85em - 1px) 1.85em);
     background-attachment: local; background-position: 0 18px;
   }
-  .editor:empty::before { content: attr(data-placeholder); color: #9a8f9f; pointer-events: none; }
-  .editor:focus { border-color: #c98d2e; }
+  .editor:empty::before { content: attr(data-placeholder); color: #9aa3b8; pointer-events: none; }
+  .editor:focus { border-color: var(--sky-deep); }
 
   .paper-colors { display: flex; gap: 8px; align-items: center; }
-  .paper { width: 26px; height: 26px; border-radius: 8px; border: 2px solid rgba(0,0,0,.1); padding: 0; }
-  .paper.on { border-color: var(--ink); transform: scale(1.1); }
+  .paper { width: 26px; height: 26px; border-radius: 9px; border: 2px solid rgba(0,0,0,.08); padding: 0; }
+  .paper.on { border-color: var(--sky-deep); transform: scale(1.12); }
 
   .write-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 12px; flex-wrap: wrap; }
-  .counter { font-size: 13px; color: #6d6372; }
-  .counter.over { color: #d43d5c; font-weight: 700; }
-  .write-error { color: #d43d5c; font-size: 14px; margin: 10px 0 0; min-height: 20px; }
+  .counter { font-size: 13px; color: var(--muted); }
+  .counter.over { color: #e2557f; font-weight: 700; }
+  .write-error { color: #e2557f; font-size: 14px; margin: 10px 0 0; min-height: 20px; }
 
   /* 읽기 화면 */
   .read-wrap { max-width: 1200px; margin: 0 auto; padding: 32px 20px 80px; }
   .read-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
   .masonry { columns: 300px; column-gap: 18px; }
   .card {
-    break-inside: avoid; margin: 0 0 18px; padding: 20px 20px 16px; border-radius: 18px; color: var(--ink);
-    box-shadow: 0 12px 36px rgba(0,0,0,.3); cursor: pointer; position: relative;
+    break-inside: avoid; margin: 0 0 18px; padding: 22px 20px 16px; border-radius: 22px; color: var(--ink);
+    box-shadow: 0 12px 30px rgba(74,168,240,.16); border: 2px solid #fff; cursor: pointer; position: relative;
     transition: transform .2s; animation: pop .45s ease both;
   }
-  .card:hover { transform: translateY(-3px) rotate(-.3deg); }
+  .card:hover { transform: translateY(-3px) rotate(-.4deg); }
   @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
   .card .body {
-    font-family: "Gowun Batang", serif; font-size: 16px; line-height: 1.8; word-break: break-word;
+    font-family: "Gowun Dodum", sans-serif; font-size: 16px; line-height: 1.8; word-break: break-word;
     display: -webkit-box; -webkit-line-clamp: 10; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(0,0,0,.15); font-size: 13px; }
+  .card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1.5px dashed rgba(0,0,0,.1); font-size: 13px; }
   .card .meta b { font-weight: 700; }
-  .card .meta time { color: #7a6f80; }
-  .card .no { position: absolute; top: 12px; right: 14px; font-family: "Playfair Display", serif; font-style: italic; font-size: 13px; color: rgba(0,0,0,.25); }
+  .card .meta time { color: var(--muted); }
+  .card .no { position: absolute; top: 12px; right: 14px; font-family: "Fredoka", sans-serif; font-size: 12px; color: rgba(0,0,0,.25); }
 
-  .del-btn { border: 0; background: rgba(0,0,0,.06); color: #b0304d; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-left: 8px; }
-  .del-btn:hover { background: #b0304d; color: #fff; }
-  .role-badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(243,201,105,.15); color: var(--gold); border: 1px solid rgba(243,201,105,.4); }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .cream { background: var(--c-cream); } .pink { background: var(--c-pink); } .sky { background: var(--c-sky); }
   .mint { background: var(--c-mint); } .lavender { background: var(--c-lavender); } .gold { background: var(--c-gold); }
 
-  .empty { text-align: center; padding: 80px 20px; color: var(--muted); }
+  .del-btn { border: 0; background: rgba(0,0,0,.05); color: #c8456c; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-left: 8px; }
+  .del-btn:hover { background: #c8456c; color: #fff; }
+  .role-badge { font-size: 12px; padding: 5px 12px; border-radius: 999px; background: #fff; color: var(--sky-ink); border: 1.5px solid #bfe3ff; font-weight: 700; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  .empty { text-align: center; padding: 80px 20px; color: var(--muted); font-size: 16px; line-height: 1.8; }
   .more-wrap { text-align: center; margin-top: 20px; }
-  .spinner { width: 28px; height: 28px; border: 3px solid rgba(255,255,255,.2); border-top-color: var(--gold); border-radius: 50%; animation: spin .8s linear infinite; margin: 40px auto; }
+  .spinner { width: 28px; height: 28px; border: 3px solid #d6e9fb; border-top-color: var(--sky-deep); border-radius: 50%; animation: spin .8s linear infinite; margin: 40px auto; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* 모달 */
-  .modal { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(8, 8, 20, .7); backdrop-filter: blur(4px); }
+  .modal { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(44, 53, 80, .35); backdrop-filter: blur(4px); }
   .modal.open { display: flex; animation: fadeIn .25s; }
   .modal .card { cursor: default; width: min(620px, 100%); max-height: 86vh; overflow-y: auto; padding: 30px 28px 22px; margin: 0; }
   .modal .card:hover { transform: none; }
@@ -203,10 +255,10 @@
   .modal-close { position: absolute; top: 10px; right: 12px; border: 0; background: transparent; font-size: 22px; color: rgba(0,0,0,.4); }
 
   .toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%) translateY(20px); z-index: 60; opacity: 0; pointer-events: none;
-    background: #fff; color: var(--ink); padding: 12px 20px; border-radius: 999px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: .3s; }
+    background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.2); transition: .3s; }
   .toast.show { opacity: 1; transform: translateX(-50%); }
 
-  footer { text-align: center; color: rgba(255,255,255,.35); font-size: 12px; padding: 24px; position: relative; z-index: 1; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px; position: relative; z-index: 1; }
 </style>
 </head>
 <body>
@@ -217,15 +269,18 @@
 <section class="screen active" id="screen-home">
   <div class="center">
     <div class="eyebrow" data-fill="eyebrow"></div>
+    <div class="ears">🐾</div>
     <h1 class="big-number"><small>D+</small>1000</h1>
-    <p class="title" data-fill="title"></p>
-    <p class="subtitle" data-fill="dateline"></p>
+    <p class="title" id="home-title"></p>
+    <p class="subtitle" data-fill="message"></p>
+    <div class="dday" id="dday"></div>
+    <div class="journey glass" id="journey" style="margin-top:22px;padding:6px 8px"></div>
 
     <div class="menu-grid">
       <button class="menu-card primary" data-go="write">
         <span class="icon">💌</span>
         <strong>축하 메시지 남기기</strong>
-        <span class="desc">1000일을 축하하는 마음을 적어주세요</span>
+        <span class="desc" data-fill="writeDesc"></span>
       </button>
       <button class="menu-card" data-go="read">
         <span class="icon">🔒</span>
@@ -233,24 +288,24 @@
         <span class="desc">관리자·스트리머 전용</span>
       </button>
     </div>
-    <p class="count-pill">지금까지 <b id="home-count">0</b>개의 축하 메시지가 모였어요</p>
+    <p class="count-pill" data-fill-html="count"></p>
   </div>
 </section>
 
 <!-- 2) 읽기 비밀번호 화면 -->
 <section class="screen" id="screen-gate">
   <div class="topbar">
-    <span class="brand">D+1000</span>
+    <span class="brand">D+1000<span>이써연</span></span>
     <button class="btn-ghost" data-go="home">← 처음으로</button>
   </div>
   <div class="center" style="min-height:calc(100vh - 70px)">
-    <div class="eyebrow">Private</div>
-    <p class="title" style="margin-top:0">모인 메시지는 비밀번호로 열려요</p>
+    <div class="eyebrow">🔒 써연이 전용 우체통</div>
+    <p class="title" style="margin-top:0">해냥이들의 편지는 비밀번호로 열려요</p>
     <p class="subtitle">관리자 또는 스트리머 비밀번호를 입력해 주세요.</p>
     <form class="gate-form glass" id="gate-form" autocomplete="off">
       <label for="pw">비밀번호</label>
       <input class="input" id="pw" type="password" placeholder="비밀번호를 입력하세요" required />
-      <button class="btn-gold" type="submit" id="gate-btn">메시지 열어보기</button>
+      <button class="btn-gold" type="submit" id="gate-btn">우체통 열어보기 🩵</button>
       <p class="error" id="gate-error"></p>
     </form>
   </div>
@@ -259,9 +314,9 @@
 <!-- 2-1) 작성 완료 화면 -->
 <section class="screen" id="screen-thanks">
   <div class="center">
-    <div class="eyebrow">Thank you</div>
-    <h1 class="big-number" style="font-size:clamp(72px,16vw,140px)">💌</h1>
-    <p class="title">축하 메시지가 전달됐어요!</p>
+    <div class="eyebrow">고마워연 🩵</div>
+    <div style="font-size:clamp(72px,16vw,120px);line-height:1">💌</div>
+    <p class="title">편지가 우체통에 쏙 들어갔어요!</p>
     <p class="subtitle" data-fill="thanks"></p>
     <div style="display:flex;gap:10px;margin-top:30px;flex-wrap:wrap;justify-content:center">
       <button class="btn-gold" data-go="write">한 통 더 쓰기</button>
@@ -273,16 +328,16 @@
 <!-- 3) 작성 화면 -->
 <section class="screen" id="screen-write">
   <div class="topbar">
-    <span class="brand">D+1000</span>
+    <span class="brand">D+1000<span>이써연</span></span>
     <button class="btn-ghost" data-go="home">← 처음으로</button>
   </div>
   <div class="write-wrap">
-    <h2 class="section-title">축하 메시지 남기기</h2>
+    <h2 class="section-title">해냥이의 편지 쓰기 ✉️</h2>
     <p class="section-sub" data-fill="writeSub"></p>
 
-    <div class="letter cream" id="letter">
+    <div class="letter sky" id="letter">
       <div class="row">
-        <label for="nick">보내는 사람</label>
+        <label for="nick">보내는 해냥이</label>
         <input class="nick-input" id="nick" maxlength="20" placeholder="닉네임 (20자 이내)" />
         <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
       </div>
@@ -306,7 +361,7 @@
         <button class="tb swatch" data-color="#2b2433" style="background:#2b2433" title="기본색"></button>
         <button class="tb swatch" data-color="#d43d5c" style="background:#d43d5c" title="빨강"></button>
         <button class="tb swatch" data-color="#e27a1f" style="background:#e27a1f" title="주황"></button>
-        <button class="tb swatch" data-color="#c08a12" style="background:#c08a12" title="금색"></button>
+        <button class="tb swatch" data-color="#ff6fa5" style="background:#ff6fa5" title="핑크"></button>
         <button class="tb swatch" data-color="#2e8b57" style="background:#2e8b57" title="초록"></button>
         <button class="tb swatch" data-color="#2f6fd1" style="background:#2f6fd1" title="파랑"></button>
         <button class="tb swatch" data-color="#7b4fd6" style="background:#7b4fd6" title="보라"></button>
@@ -316,20 +371,22 @@
         <button class="tb" data-cmd="removeFormat" title="서식 지우기">⌫</button>
         <span class="tb-sep"></span>
         <button class="tb" data-emoji="🎉" title="이모지">🎉</button>
-        <button class="tb" data-emoji="💛" title="이모지">💛</button>
+        <button class="tb" data-emoji="🩵" title="이모지">🩵</button>
         <button class="tb" data-emoji="🎂" title="이모지">🎂</button>
         <button class="tb" data-emoji="✨" title="이모지">✨</button>
+        <button class="tb" data-emoji="🐾" title="이모지">🐾</button>
+        <button class="tb" data-emoji="🐱" title="이모지">🐱</button>
       </div>
 
       <div class="editor" id="editor" contenteditable="true" spellcheck="false"
-           data-placeholder="함께한 1000일 동안의 추억, 고마운 마음, 앞으로의 응원을 자유롭게 적어주세요."></div>
+           data-placeholder="써연이와 함께한 1000일 동안의 추억, 고마운 마음, 앞으로의 응원을 자유롭게 적어주세요 🩵"></div>
 
       <div class="write-footer">
         <div class="paper-colors" id="paper-colors">
           <span style="font-size:13px;font-weight:700;margin-right:4px">편지지</span>
-          <button class="paper cream on" data-paper="cream" title="크림"></button>
+          <button class="paper cream" data-paper="cream" title="크림"></button>
           <button class="paper pink" data-paper="pink" title="핑크"></button>
-          <button class="paper sky" data-paper="sky" title="하늘"></button>
+          <button class="paper sky on" data-paper="sky" title="하늘"></button>
           <button class="paper mint" data-paper="mint" title="민트"></button>
           <button class="paper lavender" data-paper="lavender" title="라벤더"></button>
           <button class="paper gold" data-paper="gold" title="골드"></button>
@@ -340,7 +397,7 @@
     </div>
 
     <div style="display:flex;justify-content:flex-end;margin-top:20px">
-      <button class="btn-gold" id="submit-btn">💌 메시지 보내기</button>
+      <button class="btn-gold" id="submit-btn">💌 써연이에게 보내기</button>
     </div>
   </div>
 </section>
@@ -348,7 +405,7 @@
 <!-- 4) 읽기 화면 -->
 <section class="screen" id="screen-read">
   <div class="topbar">
-    <span class="brand">D+1000</span>
+    <span class="brand">D+1000<span>이써연</span></span>
     <div style="display:flex;gap:8px">
       <button class="btn-ghost" data-go="write">💌 남기기</button>
       <button class="btn-ghost" data-go="home">← 처음으로</button>
@@ -357,8 +414,8 @@
   <div class="read-wrap">
     <div class="read-head">
       <div>
-        <h2 class="section-title">모두의 축하 메시지</h2>
-        <p class="section-sub" style="margin:0">총 <b id="read-count" style="color:var(--gold)">0</b>개의 마음이 모였어요</p>
+        <h2 class="section-title">해냥이들의 편지함 🩵</h2>
+        <p class="section-sub" style="margin:0">총 <b id="read-count" style="color:var(--sky-deep)">0</b>통의 편지가 도착했어요</p>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         <span class="role-badge" id="role-badge"></span>
@@ -377,9 +434,17 @@
 <script>
 /* ===================== 설정 (여기만 바꾸면 됩니다) ===================== */
 const CONFIG = {
-  streamerName: "스트리머",        // 스트리머 이름
-  startDate: "2024-03-05",         // 첫 방송 날짜 (YYYY-MM-DD) → 1000일째 날짜 자동 계산
-  message: "함께해 주셔서 고마워요. 앞으로의 날들도 함께해요!",
+  streamerName: "이써연",
+  callName: "써연이",               // 친근하게 부르는 이름
+  fanName: "해냥이",                // 팬 애칭
+  startDate: "2024-03-20",          // 첫 방송 날짜 → 첫날을 1일로 세서 1000일째 날짜 자동 계산
+  message: "매일 밤 함께 놀아준 해냥이들, 고마워연! 앞으로도 쭉 같이 가자 🩵",
+  // 첫 화면에 보이는 발자취 (date: 표시용 글자, text: 설명)
+  journey: [
+    { date: "2024.03.20", text: "치지직에서 첫 방송" },
+    { date: "2026.10", text: "SOOP으로 이적" },
+    { date: "@1000", text: "방송 1000일 🎉" },   // @1000 → 1000일째 날짜로 자동 표시
+  ],
 };
 /* ===================================================================== */
 
@@ -387,36 +452,73 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const MAX_TEXT = 1000;
 
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 // ---------- 텍스트 채우기 ----------
 (function fillTexts() {
+  const DAY = 86400000;
   const start = new Date(CONFIG.startDate + "T00:00:00");
   const d1000 = new Date(start); d1000.setDate(start.getDate() + 999); // 첫날 = 1일
-  const fmt = (d) => `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const dayNo = Math.round((today - start) / DAY) + 1;   // 오늘이 며칠째인지
+  const left = 1000 - dayNo;
+  const fmt = (d) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+
+  const C = CONFIG;
   const texts = {
-    eyebrow: `${CONFIG.streamerName} · 1000 Days`,
-    title: `${CONFIG.streamerName}님의 방송 1000일을 축하합니다`,
-    dateline: `${fmt(start)} 첫 방송 — ${fmt(d1000)} 1000일`,
-    message: CONFIG.message,
-    thanks: `${CONFIG.streamerName}님께 소중히 전해 드릴게요. 함께 축하해 주셔서 고마워요!`,
-    writeSub: `${CONFIG.streamerName}님에게 전할 이야기를 편지처럼 적어주세요.`,
-    footer: `Made with 💛 for ${CONFIG.streamerName}'s 1000th day`,
+    eyebrow: `🩵 ${C.streamerName} · 1000 DAYS`,
+    message: C.message,
+    writeDesc: `${C.callName}에게 1000일 축하 편지를 보내요`,
+    thanks: `${C.callName}에게 소중히 전해 줄게요. 같이 축하해 줘서 고마워연!`,
+    writeSub: `${C.callName}에게 전하고 싶은 이야기를 편지처럼 적어주세요. 서식과 편지지 색도 고를 수 있어요.`,
+    footer: `Made with 🩵 by ${C.fanName}s · ${C.streamerName} ${fmt(start)} ~`,
   };
   $$("[data-fill]").forEach((el) => (el.textContent = texts[el.dataset.fill] ?? ""));
+  $$('[data-fill-html="count"]').forEach((el) => (el.innerHTML = `지금까지 <b id="home-count">0</b>통의 ${esc(C.fanName)} 편지가 모였어요`));
+
+  $("#home-title").innerHTML = `<span class="hl">${esc(C.streamerName)}</span> 방송 1000일 축하해써연!`;
+
+  let dd;
+  if (left > 0) dd = `<span>함께한 지 <b>${dayNo}일째</b></span><span>1000일까지 <b>D-${left}</b></span>`;
+  else if (left === 0) dd = `<span>🎉 오늘이 바로 <b>1000일</b>이에요! 🎉</span>`;
+  else dd = `<span>함께한 지 <b>${dayNo}일째</b></span><span>1000일 <b>${fmt(d1000)}</b></span>`;
+  $("#dday").innerHTML = dd;
+
+  $("#journey").innerHTML = C.journey.map((j) => {
+    const goal = j.date === "@1000";
+    return `<div class="stop${goal ? " goal" : ""}"><div class="d">${esc(goal ? fmt(d1000) : j.date)}</div><div class="t">${esc(j.text)}</div></div>`;
+  }).join("");
 })();
 
-// ---------- 반짝이 배경 ----------
-(function stars() {
+// ---------- 떠다니는 장식 ----------
+(function deco() {
   const box = $("#stars");
-  for (let i = 0; i < 70; i++) {
-    const s = document.createElement("span");
-    s.className = "star";
-    s.style.left = Math.random() * 100 + "%";
-    s.style.top = Math.random() * 100 + "%";
-    s.style.setProperty("--d", 3 + Math.random() * 5 + "s");
-    s.style.setProperty("--delay", Math.random() * 6 + "s");
-    const size = 1 + Math.random() * 2.5;
-    s.style.width = s.style.height = size + "px";
-    box.appendChild(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (let i = 0; i < 4; i++) {
+    const c = document.createElement("div");
+    c.className = "cloud";
+    const w = 90 + Math.random() * 120;
+    c.style.width = w + "px"; c.style.height = w * 0.32 + "px";
+    c.style.top = 6 + Math.random() * 70 + "%";
+    c.style.setProperty("--d", 70 + Math.random() * 60 + "s");
+    c.style.setProperty("--delay", -Math.random() * 90 + "s");
+    if (reduce) c.style.animation = "none", c.style.left = Math.random() * 90 + "%";
+    box.appendChild(c);
+  }
+  if (reduce) return;
+  const items = ["🩵", "🐾", "🩵", "🐾", "✨", "💌", "🐱"];
+  const n = innerWidth < 600 ? 10 : 22;
+  for (let i = 0; i < n; i++) {
+    const f = document.createElement("span");
+    f.className = "float";
+    f.textContent = items[i % items.length];
+    f.style.left = Math.random() * 100 + "%";
+    f.style.fontSize = 14 + Math.random() * 18 + "px";
+    f.style.setProperty("--d", 16 + Math.random() * 16 + "s");
+    f.style.setProperty("--delay", -Math.random() * 30 + "s");
+    f.style.setProperty("--o", (0.25 + Math.random() * 0.3).toFixed(2));
+    f.style.setProperty("--r", (Math.random() * 60 - 30).toFixed(0) + "deg");
+    box.appendChild(f);
   }
 })();
 
@@ -424,7 +526,7 @@ const MAX_TEXT = 1000;
 function confetti() {
   const cv = $("#confetti"), ctx = cv.getContext("2d");
   cv.width = innerWidth; cv.height = innerHeight;
-  const colors = ["#f3c969", "#ffe7a8", "#ff9eb0", "#a9c8ff", "#b8f0d4", "#d6c4ff"];
+  const colors = ["#8fd0ff", "#4aa8f0", "#ffc4dc", "#ff8fb8", "#c9b8ff", "#ffffff"];
   const parts = Array.from({ length: 160 }, () => ({
     x: cv.width / 2 + (Math.random() - .5) * 200, y: cv.height * .45,
     vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4,
@@ -533,7 +635,7 @@ if (password) api("/api/auth", { method: "POST" }).then((d) => setRole(d.role)).
 
 // ---------- 에디터 ----------
 const editor = $("#editor");
-let paper = "cream";
+let paper = "sky";
 try { document.execCommand("styleWithCSS", false, true); } catch {}
 
 $("#toolbar").addEventListener("mousedown", (e) => {
@@ -601,11 +703,11 @@ $("#submit-btn").addEventListener("click", async () => {
       method: "POST",
       body: JSON.stringify({ nickname, content: sanitize(editor.innerHTML), color: paper, website: $("#website").value }),
     });
-    editor.innerHTML = ""; $("#nick").value = ""; updateState();
+    editor.innerHTML = ""; updateState();
     go("thanks"); confetti();
   } catch (ex) {
     err.textContent = ex.message;
-  } finally { btn.disabled = false; btn.textContent = "💌 메시지 보내기"; }
+  } finally { btn.disabled = false; btn.textContent = "💌 써연이에게 보내기"; }
 });
 
 // ---------- HTML 정리 (허용된 서식만 남김) ----------
@@ -672,7 +774,7 @@ function buildCard(m, inModal = false) {
   }
   const body = document.createElement("div"); body.className = "body"; body.innerHTML = sanitize(m.content);
   const meta = document.createElement("div"); meta.className = "meta";
-  const who = document.createElement("b"); who.textContent = "From. " + m.nickname;
+  const who = document.createElement("b"); who.textContent = "From. " + m.nickname + " 🐾";
   const when = document.createElement("time"); when.textContent = formatDate(m.created_at);
   meta.append(who, when);
   if (role === "admin") {
@@ -695,7 +797,7 @@ async function loadList(reset) {
     if (reset) list.innerHTML = "";
     $("#read-count").textContent = d.total;
     if (reset && d.messages.length === 0) {
-      list.innerHTML = '<div class="empty" style="column-span:all">아직 메시지가 없어요.<br/>첫 번째 축하 메시지를 남겨주세요 💌</div>';
+      list.innerHTML = '<div class="empty" style="column-span:all">아직 도착한 편지가 없어요.<br/>첫 번째 편지를 기다리는 중이에요 💌</div>';
     }
     d.messages.forEach((m, i) => {
       cache.set(m.id, m);
